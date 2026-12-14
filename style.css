@@ -1,0 +1,536 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* RESET & VARIABEL */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primary: #f5b800;
+  --primary-hover: #e0a700;
+  --primary-accent: #d49400;
+  --primary-light: #fffcf0;
+  --bg-warm: #fffdf5;
+  --dark: #26292e;
+  --dark-accent: #181a1f;
+  --text-muted: #575b64;
+  --border-color: #f3e6be;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--dark);
+  background-color: #fffcf0;
+  line-height: 1.65;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 15px 8%;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.crest-icon {
+  font-size: 24px;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 28px;
+  background-color: #cbd5e1;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-text strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--dark-accent);
+  letter-spacing: 0.6px;
+  line-height: 1.15;
+}
+
+.brand-text span {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: var(--primary-accent);
+}
+
+/* LATAR BELAKANG SERAGAM (BERANDA, PROFIL, KEGIATAN, KARIER, DAFTAR) */
+.hero,
+.profil-section,
+.kegiatan-section,
+.karier-section,
+.daftar-section {
+  position: relative;
+  overflow: hidden;
+  background-color: #fffcf0;
+  background-image:
+    radial-gradient(rgba(245, 184, 0, 0.22) 1.5px, transparent 1.5px),
+    linear-gradient(125deg, #fffdf6 0%, #fff8dc 58%, #fff2c2 100%);
+  background-size: 26px 26px, 100% 100%;
+  background-position: 0 0, 0 0;
+}
+
+/* HERO SECTION */
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 40px;
+  padding: 58px 8%;
+}
+
+/* Aksen gelombang kuning lembut di kanan atas */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -60px;
+  width: 380px;
+  height: 360px;
+  background: radial-gradient(circle at 30% 40%, rgba(253, 224, 71, 0.45), rgba(245, 184, 0, 0.12) 70%, transparent 75%);
+  border-radius: 58% 42% 65% 35% / 45% 55% 45% 55%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Aksen gelombang kuning lembut di kiri bawah */
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: -90px;
+  left: -70px;
+  width: 340px;
+  height: 300px;
+  background: radial-gradient(circle at 60% 50%, rgba(253, 224, 71, 0.42), rgba(245, 184, 0, 0.1) 70%, transparent 75%);
+  border-radius: 42% 58% 38% 62% / 55% 40% 60% 45%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Aksen gelombang lembut tambahan pada bagian profil, kegiatan, karier, dan daftar */
+.profil-section::before,
+.karier-section::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -70px;
+  width: 340px;
+  height: 320px;
+  background: radial-gradient(circle at 35% 40%, rgba(253, 224, 71, 0.36), rgba(245, 184, 0, 0.1) 70%, transparent 75%);
+  border-radius: 55% 45% 62% 38% / 45% 55% 45% 55%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.kegiatan-section::before,
+.daftar-section::before {
+  content: "";
+  position: absolute;
+  bottom: -75px;
+  left: -65px;
+  width: 340px;
+  height: 300px;
+  background: radial-gradient(circle at 60% 50%, rgba(253, 224, 71, 0.36), rgba(245, 184, 0, 0.1) 70%, transparent 75%);
+  border-radius: 42% 58% 38% 62% / 55% 40% 60% 45%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-content,
+.hero-illustration,
+.profil-section > *,
+.kegiatan-section > *,
+.karier-section > *,
+.daftar-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-content {
+  max-width: 540px;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--primary);
+  color: var(--dark-accent);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 14px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 4.4vw, 48px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--dark-accent);
+  margin-bottom: 16px;
+}
+
+.hero h1 .highlight {
+  color: var(--primary-accent);
+  border-bottom: 3px solid var(--primary);
+}
+
+.hero-desc {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--dark-accent);
+  box-shadow: 0 4px 12px rgba(245, 184, 0, 0.22);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+/* BATAS UKURAN GAMBAR HERO */
+.hero-illustration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-illustration img {
+  width: 100%;
+  max-width: 440px;
+  max-height: 300px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  border-radius: 12px;
+  mix-blend-mode: multiply;
+}
+
+/* SEKSI PROFIL / KEGIATAN / KARIER / DAFTAR */
+.profil-section,
+.kegiatan-section,
+.karier-section,
+.daftar-section {
+  padding: 60px 8%;
+  border-top: 1px solid rgba(241, 228, 188, 0.65);
+}
+
+.section-header {
+  margin-bottom: 32px;
+}
+
+.sub-title {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.section-header h2 {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--dark-accent);
+  margin-top: 4px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(245, 184, 0, 0.06);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.card-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--dark-accent);
+}
+
+.card p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* KEGIATAN SECTION */
+.kegiatan-box {
+  display: grid;
+  grid-template-columns: minmax(240px, 380px) 1fr;
+  align-items: center;
+  gap: 24px;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px 28px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.kegiatan-img {
+  background: var(--primary-light);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* BATAS UKURAN GAMBAR KEGIATAN */
+.kegiatan-img img {
+  width: 100%;
+  max-width: 340px;
+  max-height: 220px;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+}
+
+.kegiatan-text {
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.badge {
+  display: inline-block;
+  align-self: flex-start;
+  background: #fef08a;
+  color: #854d0e;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.kegiatan-text h3 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--dark-accent);
+  margin-bottom: 4px;
+}
+
+.kegiatan-text h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--primary-accent);
+  margin-bottom: 12px;
+}
+
+.kegiatan-text p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* KARIER SECTION */
+.karier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.karier-tag {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  padding: 16px;
+  text-align: center;
+  font-weight: 600;
+  border-radius: 8px;
+  color: var(--dark-accent);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+/* DAFTAR SECTION */
+.form-container {
+  max-width: 540px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 36px;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 6px 18px rgba(245, 184, 0, 0.08);
+}
+
+.form-container h2 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--dark-accent);
+  margin-bottom: 4px;
+}
+
+.form-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dark-accent);
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #e2d5ad;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #fffefa;
+}
+
+.form-group input:focus {
+  outline: 2px solid var(--primary);
+  border-color: var(--primary);
+}
+
+#pesan {
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #15803d;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 24px 8%;
+  background: #fff8dc;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* RESPONSIF TABLET & PONSEL (390px) */
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 40px 6%;
+    gap: 28px;
+    text-align: center;
+  }
+
+  .hero-content {
+    margin: 0 auto;
+  }
+
+  .kegiatan-box {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .kegiatan-text {
+    padding: 8px 0;
+  }
+
+  .profil-section,
+  .kegiatan-section,
+  .karier-section,
+  .daftar-section {
+    padding: 44px 6%;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-illustration img {
+    max-width: 100%;
+    max-height: 220px;
+  }
+
+  .kegiatan-img img {
+    max-width: 100%;
+    max-height: 190px;
+  }
+
+  .form-container {
+    padding: 24px 20px;
+  }
+}
